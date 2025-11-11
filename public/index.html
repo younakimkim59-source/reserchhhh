@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>설문조사</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-wrapper">
+            <h1>설문조사</h1>
+            <p class="subtitle">아래 정보를 입력해주세요. 모든 항목은 필수입니다.</p>
+
+            <form id="surveyForm">
+                <!-- 이름 -->
+                <div class="form-group">
+                    <label for="name">이름 <span class="required">*</span></label>
+                    <input type="text" id="name" name="name" placeholder="이름을 입력하세요" required>
+                    <span class="error-message" id="nameError"></span>
+                </div>
+
+                <!-- 성별 -->
+                <div class="form-group">
+                    <label>성별 <span class="required">*</span></label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="gender" value="남성" required>
+                            <span>남성</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="gender" value="여성" required>
+                            <span>여성</span>
+                        </label>
+                    </div>
+                    <span class="error-message" id="genderError"></span>
+                </div>
+
+                <!-- 생년월일 -->
+                <div class="form-group">
+                    <label for="birthdate">생년월일 <span class="required">*</span></label>
+                    <input type="text" id="birthdate" name="birthdate" placeholder="19870509" maxlength="8" required>
+                    <span class="help-text">숫자 8자리 (예: 19870509)</span>
+                    <span class="error-message" id="birthdateError"></span>
+                </div>
+
+                <!-- 이메일 -->
+                <div class="form-group">
+                    <label for="email">이메일 주소 <span class="required">*</span></label>
+                    <input type="email" id="email" name="email" placeholder="example@email.com" required>
+                    <span class="error-message" id="emailError"></span>
+                </div>
+
+                <!-- 직업 -->
+                <div class="form-group">
+                    <label for="occupation">직업 <span class="required">*</span></label>
+                    <input type="text" id="occupation" name="occupation" placeholder="직업을 입력하세요" required>
+                    <span class="error-message" id="occupationError"></span>
+                </div>
+
+                <!-- 휴대폰번호 -->
+                <div class="form-group">
+                    <label for="phone">휴대폰 번호 <span class="required">*</span></label>
+                    <input type="tel" id="phone" name="phone" placeholder="01012345678 (숫자만 입력)" maxlength="11" required>
+                    <span class="error-message" id="phoneError"></span>
+                </div>
+
+                <!-- 제출 버튼 -->
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span id="btnText">제출하기</span>
+                    <span id="btnLoader" class="loader" style="display: none;"></span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 성공 모달 -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="success-icon">✓</div>
+            <h2>제출 완료!</h2>
+            <p>설문에 참여해 주셔서 감사합니다.</p>
+            <p class="modal-subtext">입력하신 이메일로 확인 메일이 발송되었습니다.</p>
+            <button class="modal-btn" onclick="closeModal()">확인</button>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    
+    <!-- Custom Scripts -->
+    <script src="js/firebase-config.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
